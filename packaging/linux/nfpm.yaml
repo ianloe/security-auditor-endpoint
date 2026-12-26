@@ -1,0 +1,27 @@
+name: "sec-audit-agent"
+arch: "${ARCH}"
+platform: "linux"
+version: "0.1.0"
+section: "security"
+priority: "optional"
+maintainer: "Internal Security Team <security@internal>"
+description: "Read-only Security Auditor endpoint posture agent"
+license: "MIT OR Apache-2.0"
+
+contents:
+  - src: "./target/${RUST_TARGET}/release/sec-audit-agent"
+    dst: "/usr/bin/sec-audit-agent"
+    file_info:
+      mode: 0755
+  - src: "./packaging/linux/sec-audit-agent.service"
+    dst: "/lib/systemd/system/sec-audit-agent.service"
+    file_info:
+      mode: 0644
+  - dst: "/var/lib/sec-audit-agent"
+    type: dir
+    file_info:
+      mode: 0700
+
+scripts:
+  postinstall: "./packaging/linux/postinstall.sh"
+  preremove: "./packaging/linux/preremove.sh"

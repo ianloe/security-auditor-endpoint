@@ -1,0 +1,26 @@
+[Unit]
+Description=Internal Security Auditor Endpoint Agent (read-only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/sec-audit-agent status
+Restart=on-failure
+RestartSec=30s
+Nice=19
+IOSchedulingClass=idle
+CPUQuota=5%
+
+# Least-privilege filesystem & capability hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadOnlyPaths=/etc
+ReadWritePaths=/var/lib/sec-audit-agent
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH CAP_NET_ADMIN
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

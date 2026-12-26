@@ -4,6 +4,8 @@ use agent_core::collector::{Collector, InventoryCollector, is_on_battery};
 use agent_core::protocol::{HostInfo, PackageInfo};
 use sysinfo::System;
 
+pub mod linux;
+
 pub struct DefaultInventoryCollector;
 
 impl InventoryCollector for DefaultInventoryCollector {
@@ -21,12 +23,24 @@ impl InventoryCollector for DefaultInventoryCollector {
     }
 
     fn collect_packages(&self) -> Vec<PackageInfo> {
-        // Platform package collectors implemented in Phases 2-4.
-        Vec::new()
+        #[cfg(target_os = "linux")]
+        {
+            linux::collectors::collect_linux_packages()
+        }
+        #[cfg(not(target_os = "linux"))]
+        {
+            Vec::new()
+        }
     }
 }
 
 pub fn all_collectors() -> Vec<Box<dyn Collector>> {
-    // Platform security posture collectors implemented in Phases 2-4.
-    Vec::new()
+    #[cfg(target_os = "linux")]
+    {
+        linux::collectors::linux_collectors()
+    }
+    #[cfg(not(target_os = "linux"))]
+    {
+        Vec::new()
+    }
 }
