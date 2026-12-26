@@ -5,6 +5,7 @@ use agent_core::protocol::{HostInfo, PackageInfo};
 use sysinfo::System;
 
 pub mod linux;
+pub mod windows;
 
 pub struct DefaultInventoryCollector;
 
@@ -27,7 +28,11 @@ impl InventoryCollector for DefaultInventoryCollector {
         {
             linux::collectors::collect_linux_packages()
         }
-        #[cfg(not(target_os = "linux"))]
+        #[cfg(target_os = "windows")]
+        {
+            windows::collectors::collect_windows_packages()
+        }
+        #[cfg(not(any(target_os = "linux", target_os = "windows")))]
         {
             Vec::new()
         }
@@ -39,7 +44,11 @@ pub fn all_collectors() -> Vec<Box<dyn Collector>> {
     {
         linux::collectors::linux_collectors()
     }
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(target_os = "windows")]
+    {
+        windows::collectors::windows_collectors()
+    }
+    #[cfg(not(any(target_os = "linux", target_os = "windows")))]
     {
         Vec::new()
     }

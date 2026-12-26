@@ -1,0 +1,40 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+    Name="Internal Security Auditor Endpoint Agent"
+    Manufacturer="Internal Security Team"
+    Version="0.1.0.0"
+    UpgradeCode="9f4c8b1e-4b3a-4b1e-9d2a-6f7a8b9c0d1e"
+    Scope="perMachine">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Security Auditor Endpoint Agent is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="SecurityAuditor">
+        <Component Id="AgentBinary" Guid="4a2b3c4d-5e6f-4a8b-9c0d-1e2f3a4b5c6d">
+          <File Id="AgentExe" Source="$(var.AgentBinPath)" KeyPath="yes" />
+          <ServiceInstall
+            Id="SecAuditService"
+            Name="SecAuditAgent"
+            DisplayName="Internal Security Auditor Endpoint Agent"
+            Description="Read-only security posture reporting agent"
+            Type="ownProcess"
+            Start="auto"
+            Account="NT AUTHORITY\LocalService"
+            ErrorControl="normal" />
+          <ServiceControl
+            Id="StartStopService"
+            Name="SecAuditAgent"
+            Start="install"
+            Stop="both"
+            Remove="uninstall"
+            Wait="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="MainFeature" Title="Endpoint Agent" Level="1">
+      <ComponentRef Id="AgentBinary" />
+    </Feature>
+  </Package>
+</Wix>
