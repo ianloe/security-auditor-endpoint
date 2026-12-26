@@ -12,7 +12,7 @@ use agent_core::protocol::{
     UpdateArtifact, UpdateManifestPayload, validate_policy_config, validate_report_payload,
 };
 use agent_core::queue::OfflineQueue;
-use chrono::Utc;
+use jiff::Timestamp;
 use tempfile::TempDir;
 use uuid::Uuid;
 
@@ -23,7 +23,7 @@ fn sample_report(agent_id: Uuid) -> ReportPayload {
         agent_id,
         agent_version: "0.1.0".to_string(),
         sequence: 1,
-        generated_at: Utc::now(),
+        generated_at: Timestamp::now(),
         host: HostInfo {
             hostname: "workstation-01".to_string(),
             os_family: "linux".to_string(),

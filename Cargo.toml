@@ -25,14 +25,14 @@ ed25519-dalek = { version = "3.0.0", features = ["rand_core", "pkcs8", "pem"] }
 sha2 = "0.11"
 rand = "0.10"
 zstd = "0.14"
-schemars = { version = "1.2", features = ["chrono04", "uuid1"] }
+schemars = { version = "1.2", features = ["jiff02", "uuid1"] }
 jsonschema = { version = "0.63", default-features = false }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
 thiserror = "2.0"
 base64 = "0.22"
 uuid = { version = "1.26", features = ["v4", "v7", "serde"] }
-chrono = { version = "0.4", features = ["serde"] }
+jiff = { version = "0.2", features = ["serde"] }
 sysinfo = "0.40"
 starship-battery = "0.12"
 tempfile = "3.27"

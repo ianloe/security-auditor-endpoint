@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 
 use agent_core::protocol::{CheckCategory, CheckStatus, CollectorResult, PackageInfo};
-use chrono::Utc;
+use jiff::Timestamp;
 
 /// Parse `reg.exe query HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall /s` output.
 pub fn parse_windows_uninstall_reg(output: &str) -> Vec<PackageInfo> {
@@ -80,7 +80,7 @@ pub fn parse_windows_qfe_csv(output: &str) -> CollectorResult {
         summary: format!("Observed {} installed Windows hotfix(es)", kbs.len()),
         evidence,
         requires_elevation: false,
-        collected_at: Utc::now(),
+        collected_at: Timestamp::now(),
     }
 }
 
@@ -133,7 +133,7 @@ pub fn parse_manage_bde_status(output: &str) -> CollectorResult {
         },
         evidence,
         requires_elevation: true,
-        collected_at: Utc::now(),
+        collected_at: Timestamp::now(),
     }
 }
 
@@ -176,7 +176,7 @@ pub fn parse_netsh_firewall(output: &str) -> CollectorResult {
         },
         evidence,
         requires_elevation: false,
-        collected_at: Utc::now(),
+        collected_at: Timestamp::now(),
     }
 }
 
@@ -199,7 +199,7 @@ pub fn parse_windows_secure_boot_reg(output: &str) -> CollectorResult {
                 },
                 evidence,
                 requires_elevation: false,
-                collected_at: Utc::now(),
+                collected_at: Timestamp::now(),
             };
         }
     }
@@ -273,7 +273,7 @@ pub fn parse_net_accounts_and_admins(accounts_out: &str, admins_out: &str) -> Co
         ),
         evidence,
         requires_elevation: false,
-        collected_at: Utc::now(),
+        collected_at: Timestamp::now(),
     }
 }
 
@@ -306,7 +306,7 @@ pub fn parse_netstat_ano(output: &str) -> CollectorResult {
         summary: format!("Observed {} listening socket(s)", evidence["listening_count"]),
         evidence,
         requires_elevation: false,
-        collected_at: Utc::now(),
+        collected_at: Timestamp::now(),
     }
 }
 
@@ -361,6 +361,6 @@ pub fn parse_rdp_registry(ts_out: &str, nla_out: &str) -> CollectorResult {
         },
         evidence,
         requires_elevation: false,
-        collected_at: Utc::now(),
+        collected_at: Timestamp::now(),
     }
 }

@@ -8,7 +8,7 @@ use agent_core::client::AuditorClient;
 use agent_core::collector::InventoryCollector;
 use agent_core::crypto::{generate_agent_identity, sign_report, signing_key_from_pem};
 use agent_core::protocol::{EnrolRequest, REPORT_SCHEMA_VERSION, ReportPayload};
-use chrono::Utc;
+use jiff::Timestamp;
 use clap::{Parser, Subcommand};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
@@ -87,7 +87,7 @@ fn build_report(agent_id: Uuid, sequence: u64) -> ReportPayload {
         agent_id,
         agent_version: env!("CARGO_PKG_VERSION").to_string(),
         sequence,
-        generated_at: Utc::now(),
+        generated_at: Timestamp::now(),
         host,
         inventory,
         checks,

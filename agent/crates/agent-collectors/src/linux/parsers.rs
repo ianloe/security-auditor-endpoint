@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 
 use agent_core::protocol::{CheckCategory, CheckStatus, CollectorResult, PackageInfo};
-use chrono::Utc;
+use jiff::Timestamp;
 use serde::Deserialize;
 
 pub fn parse_dpkg_query(output: &str) -> Vec<PackageInfo> {
@@ -75,7 +75,7 @@ pub fn parse_apt_simulated_upgrade(output: &str) -> CollectorResult {
         ),
         evidence,
         requires_elevation: false,
-        collected_at: Utc::now(),
+        collected_at: Timestamp::now(),
     }
 }
 
@@ -150,7 +150,7 @@ pub fn parse_lsblk_luks(json_str: &str) -> CollectorResult {
         },
         evidence,
         requires_elevation: false,
-        collected_at: Utc::now(),
+        collected_at: Timestamp::now(),
     }
 }
 
@@ -190,7 +190,7 @@ pub fn parse_ufw_status(output: &str) -> CollectorResult {
         },
         evidence,
         requires_elevation: true,
-        collected_at: Utc::now(),
+        collected_at: Timestamp::now(),
     }
 }
 
@@ -224,7 +224,7 @@ pub fn parse_mokutil_sb_state(output: &str) -> CollectorResult {
         summary: summary.into(),
         evidence,
         requires_elevation: false,
-        collected_at: Utc::now(),
+        collected_at: Timestamp::now(),
     }
 }
 
@@ -311,7 +311,7 @@ pub fn parse_identity_policy(
         },
         evidence,
         requires_elevation: false,
-        collected_at: Utc::now(),
+        collected_at: Timestamp::now(),
     }
 }
 
@@ -341,7 +341,7 @@ pub fn parse_ss_listening(output: &str) -> CollectorResult {
         summary: format!("Observed {} listening socket(s)", evidence["listening_count"]),
         evidence,
         requires_elevation: true,
-        collected_at: Utc::now(),
+        collected_at: Timestamp::now(),
     }
 }
 
@@ -390,6 +390,6 @@ pub fn parse_sshd_config(content: &str) -> CollectorResult {
         },
         evidence,
         requires_elevation: false,
-        collected_at: Utc::now(),
+        collected_at: Timestamp::now(),
     }
 }

@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 
 use agent_core::protocol::{CheckCategory, CheckStatus, CollectorResult, PackageInfo};
-use chrono::Utc;
+use jiff::Timestamp;
 use serde::Deserialize;
 
 #[derive(Deserialize)]
@@ -73,7 +73,7 @@ pub fn parse_softwareupdate_list(output: &str) -> CollectorResult {
             summary: "No pending macOS software updates".into(),
             evidence,
             requires_elevation: false,
-            collected_at: Utc::now(),
+            collected_at: Timestamp::now(),
         };
     }
 
@@ -109,7 +109,7 @@ pub fn parse_softwareupdate_list(output: &str) -> CollectorResult {
         summary: format!("{} pending macOS update(s)", evidence["pending_count"]),
         evidence,
         requires_elevation: false,
-        collected_at: Utc::now(),
+        collected_at: Timestamp::now(),
     }
 }
 
@@ -140,7 +140,7 @@ pub fn parse_fdesetup_status(output: &str) -> CollectorResult {
         },
         evidence,
         requires_elevation: false,
-        collected_at: Utc::now(),
+        collected_at: Timestamp::now(),
     }
 }
 
@@ -171,7 +171,7 @@ pub fn parse_socketfilterfw_state(output: &str) -> CollectorResult {
         },
         evidence,
         requires_elevation: false,
-        collected_at: Utc::now(),
+        collected_at: Timestamp::now(),
     }
 }
 
@@ -219,7 +219,7 @@ pub fn parse_sip_and_gatekeeper(csrutil_out: &str, spctl_out: &str) -> Collector
         },
         evidence,
         requires_elevation: false,
-        collected_at: Utc::now(),
+        collected_at: Timestamp::now(),
     }
 }
 
@@ -252,7 +252,7 @@ pub fn parse_dscl_admins(output: &str) -> CollectorResult {
         summary: format!("Observed {} local administrator(s)", evidence["admin_count"]),
         evidence,
         requires_elevation: false,
-        collected_at: Utc::now(),
+        collected_at: Timestamp::now(),
     }
 }
 
@@ -282,7 +282,7 @@ pub fn parse_lsof_listening(output: &str) -> CollectorResult {
         summary: format!("Observed {} listening TCP socket(s)", evidence["listening_count"]),
         evidence,
         requires_elevation: false,
-        collected_at: Utc::now(),
+        collected_at: Timestamp::now(),
     }
 }
 
@@ -298,7 +298,7 @@ pub fn parse_systemsetup_remotelogin(output: &str) -> CollectorResult {
             summary: "macOS Remote Login (SSH) is Off".into(),
             evidence,
             requires_elevation: true,
-            collected_at: Utc::now(),
+            collected_at: Timestamp::now(),
         };
     }
     if low.contains("remote login: on") {
@@ -311,7 +311,7 @@ pub fn parse_systemsetup_remotelogin(output: &str) -> CollectorResult {
             summary: "macOS Remote Login (SSH) is On".into(),
             evidence,
             requires_elevation: true,
-            collected_at: Utc::now(),
+            collected_at: Timestamp::now(),
         };
     }
     CollectorResult::unknown(

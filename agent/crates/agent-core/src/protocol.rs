@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use schemars::{JsonSchema, schema_for};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
@@ -50,7 +50,7 @@ pub struct CollectorResult {
     pub summary: String,
     pub evidence: BTreeMap<String, serde_json::Value>,
     pub requires_elevation: bool,
-    pub collected_at: DateTime<Utc>,
+    pub collected_at: Timestamp,
 }
 
 impl CollectorResult {
@@ -75,7 +75,7 @@ impl CollectorResult {
             summary: summary.into(),
             evidence,
             requires_elevation,
-            collected_at: Utc::now(),
+            collected_at: Timestamp::now(),
         }
     }
 }
@@ -107,7 +107,7 @@ pub struct ReportPayload {
     pub agent_id: Uuid,
     pub agent_version: String,
     pub sequence: u64,
-    pub generated_at: DateTime<Utc>,
+    pub generated_at: Timestamp,
     pub host: HostInfo,
     pub inventory: Vec<PackageInfo>,
     pub checks: Vec<CollectorResult>,

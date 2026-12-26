@@ -3,7 +3,7 @@ use std::path::Path;
 
 use agent_core::collector::{Collector, ToolError, run_fixed_tool};
 use agent_core::protocol::{CheckCategory, CheckStatus, CollectorResult, PackageInfo};
-use chrono::Utc;
+use jiff::Timestamp;
 
 use super::parsers;
 
@@ -185,7 +185,7 @@ impl Collector for LinuxSshCollector {
                 summary: "OpenSSH server configuration not present".into(),
                 evidence: Default::default(),
                 requires_elevation: false,
-                collected_at: Utc::now(),
+                collected_at: Timestamp::now(),
             };
         }
         match fs::read_to_string(path) {
