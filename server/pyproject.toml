@@ -1,0 +1,17 @@
+[project]
+name = "security-auditor-endpoint-server"
+version = "0.1.0"
+description = "Endpoint agent enrolment, mTLS ingestion, DefectDojo adapter, and health dashboard for Internal Security Auditor"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "pydantic>=2.10.0",
+    "cryptography>=44.0.0",
+    "zstandard>=0.23.0",
+    "httpx>=0.28.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]

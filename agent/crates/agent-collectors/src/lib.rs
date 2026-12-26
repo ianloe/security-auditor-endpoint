@@ -1,0 +1,32 @@
+#![forbid(unsafe_code)]
+
+use agent_core::collector::{Collector, InventoryCollector, is_on_battery};
+use agent_core::protocol::{HostInfo, PackageInfo};
+use sysinfo::System;
+
+pub struct DefaultInventoryCollector;
+
+impl InventoryCollector for DefaultInventoryCollector {
+    fn collect_host(&self) -> HostInfo {
+        HostInfo {
+            hostname: System::host_name().unwrap_or_else(|_| "unknown".to_string()),
+            os_family: std::env::consts::OS.to_string(),
+            os_name: System::name().unwrap_or_else(|_| std::env::consts::OS.to_string()),
+            os_version: System::os_version().unwrap_or_else(|_| "unknown".to_string()),
+            patch_level: System::kernel_version().unwrap_or_else(|_| "unknown".to_string()),
+            arch: std::env::consts::ARCH.to_string(),
+            uptime_secs: System::uptime().unwrap_or(0),
+            on_battery: is_on_battery(),
+        }
+    }
+
+    fn collect_packages(&self) -> Vec<PackageInfo> {
+        // Platform package collectors implemented in Phases 2-4.
+        Vec::new()
+    }
+}
+
+pub fn all_collectors() -> Vec<Box<dyn Collector>> {
+    // Platform security posture collectors implemented in Phases 2-4.
+    Vec::new()
+}
