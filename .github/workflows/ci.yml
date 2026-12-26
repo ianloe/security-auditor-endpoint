@@ -28,9 +28,10 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
       - uses: EmbarkStudios/cargo-deny-action@v2
-      - run: |
-          cargo install cargo-cyclonedx --locked
-          cargo cyclonedx --format json --output-prefix sbom
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-cyclonedx
+      - run: cargo cyclonedx --format json --output-prefix sbom
       - uses: actions/upload-artifact@v4
         with:
           name: cyclonedx-sbom
