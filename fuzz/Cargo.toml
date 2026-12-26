@@ -1,0 +1,21 @@
+[package]
+name = "agent-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+agent-core = { path = "../agent/crates/agent-core" }
+agent-collectors = { path = "../agent/crates/agent-collectors" }
+serde_json = "1.0"
+
+[[bin]]
+name = "fuzz_parsers_and_config"
+path = "fuzz_targets/fuzz_parsers_and_config.rs"
+test = false
+doc = false
+bench = false
